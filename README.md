@@ -6,6 +6,10 @@ A three-tier enterprise AI agent architecture on Google Cloud that enables Cymba
 
 Instead of letting an LLM agent hold database credentials or execute arbitrary SQL against production data, database interactions are isolated behind **MCP Toolbox for Databases** running on Cloud Run with least-privilege IAM and Secret Manager-backed configuration.
 
+![Three-Tier Secure AI Agent Architecture on Google Cloud](docs/architecture_diagram.jpg)
+
+> **40-Second Architecture & Live Demo Walkthrough:** Watch or download [`docs/alloydb_mcp_adk_explainer.mp4`](docs/alloydb_mcp_adk_explainer.mp4).
+
 ```mermaid
 flowchart LR
     User["Insurance Adjuster (ADK CLI)"] --> Agent["Google ADK Agent<br/>(claims_assistant · Gemini 3.8 Flash)"]
@@ -30,6 +34,9 @@ flowchart LR
 
 ```text
 alloydb-mcp-adk-claims-agent/
+├── docs/
+│   ├── architecture_diagram.jpg       # 16:9 three-tier architecture visual
+│   └── alloydb_mcp_adk_explainer.mp4  # 40s animated architecture & live CLI explainer video
 ├── sql/
 │   ├── 01_enable_extensions.sql       # Enable pgvector and grant embedding() execution
 │   ├── 02_create_table.sql            # Create customer_records_data with vector(768) column
