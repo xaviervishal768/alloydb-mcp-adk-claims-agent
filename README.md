@@ -142,6 +142,69 @@ adk run multi_tool_agent
 | *"What are the details of the record with ID POL-11000139?"* | `get_record_by_id` | Deterministic exact-ID lookup (Workers Compensation Policy for `CUST-11155`). |
 | *"Search for any articles related to fraud or suspicious claims."* | `find_similar_customer_records` | Dynamic semantic retrieval on an unrelated domain (`ART-11000140`). |
 
+### Live Demo Output (`adk run multi_tool_agent`)
+
+Verified output captured against AlloyDB (`text-embedding-005` + `pgvector`), MCP Toolbox on Cloud Run, and Google ADK (`gemini-3.8-flash`):
+
+<details open>
+<summary><strong>1. Semantic Vector Search — Water Damage from Broken Pipes</strong></summary>
+
+> **User:** Find articles or policies that discuss water damage from broken pipes.
+>
+> **claims_assistant:**
+> Here are the most relevant articles discussing water damage from broken pipes:
+>
+> 1. **Damage Identification from Frozen Pipes**
+>    - **Record ID:** `ART-11000122`
+>    - **Summary:** A guide detailing how to identify damage resulting from frozen and burst pipes, including signs of pipe bursts (such as visible cracks or slow leaks post-thaw), resulting water damage types, and prevention tips.
+> 2. **Standard Procedure for Mitigating Water Damage**
+>    - **Record ID:** `ART-10326507`
+>    - **Summary:** Outlines standard residential water damage mitigation procedures, including shutting off the main water supply, identifying leak sources (such as burst pipes or appliance failures), water extraction, drying, and structural damage assessment.
+>
+> **Other Related Articles on Water Damage:**
+> - **Coverage for Sewer Line Backups Explained** (`ART-11000118`) – Explains policy coverage, standard exclusions, and endorsements for water backup vs. flood damage.
+> - **Differentiating Wind vs. Water Damage Internally** (`ART-11000114`) – Technical bulletin on identifying internal water damage (e.g., staining with tide lines) versus wind-driven rain damage.
+> - **Mold Identification and Remediation Basics** (`ART-10329436`) – Guidance on inspecting and remediating mold growth following water damage incidents.
+
+</details>
+
+<details open>
+<summary><strong>2. Deterministic Record Lookup — Policy ID <code>POL-11000139</code></strong></summary>
+
+> **User:** What are the details of the record with ID POL-11000139?
+>
+> **claims_assistant:**
+> Here are the details for record **POL-11000139**:
+> - **Record ID:** `POL-11000139`
+> - **Type:** Policy
+> - **Title:** Workers Compensation Policy
+> - **Status:** Active
+> - **Customer / Policy Number:** `CUST-11155`
+> - **Country:** US
+> - **Effective Date:** March 14, 2023
+> - **Number of Claims:** 0
+> - **Associated File:** `policy_11155_wc.pdf`
+> - **Abstract / Description:** Workers' Compensation policy for a small contracting business with 5 employees. Provides coverage for medical expenses and lost wages for employees injured on the job, as required by state law.
+
+</details>
+
+<details open>
+<summary><strong>3. Cross-Domain Semantic Search — Fraud &amp; Suspicious Claims</strong></summary>
+
+> **User:** Search for any articles related to fraud or suspicious claims.
+>
+> **claims_assistant:**
+> Here are the articles related to fraud and suspicious claims:
+>
+> 1. **Red Flags for Property Claim Fraud**
+>    - **Record ID:** `ART-11000140`
+>    - **Summary:** An overview of common indicators of potential insurance fraud in property claims. Red flags include claims filed shortly after policy inception, handwritten receipts for expensive items, refusal to allow an on-site scene inspection, and inconsistencies or discrepancies in the claimant's statement.
+> 2. **Substantiating a Personal Property Theft Claim**
+>    - **Record ID:** `ART-11000112`
+>    - **Summary:** Provides guidance on validating and verifying claims for stolen personal property, detailing acceptable forms of proof of ownership and valuation (receipts, photos, appraisals, credit card statements) and the role of police reports in detecting unverifiable or inflated claims.
+
+</details>
+
 ---
 
 ## Production Security Hardening Notes
