@@ -1,0 +1,71 @@
+# MCP Toolbox for Databases configuration for AlloyDB (Cymbal Insurance).
+# Placeholders (${PROJECT_ID}, ${REGION}, ${DB_PASSWORD}) are substituted by
+# scripts/deploy_toolbox.sh and stored in Google Cloud Secret Manager—never commit real secrets.
+
+sources:
+  customer_records_data:
+    kind: "alloydb-postgres"
+    project: "${PROJECT_ID}"
+    region: "${REGION}"
+    cluster: "cymbal-cluster"
+    instance: "cymbal-instance"
+    database: "postgres"
+    user: "postgres"
+    password: "${DB_PASSWORD}"
+
+tools:
+  # Performs a semantic vector similarity search across policy and article abstracts.
+  find_similar_customer_records:
+    kind: postgres-sql
+    source: customer_records_data
+    description: >-
+      Finds customer records with abstracts similar to a given query text.
+      Use this for semantic search on the contents of policies and articles.
+    parameters:
+      - name: query_text
+        type: string
+        description: "The text to search for similar abstracts."
+      - name: limit
+        type: integer
+        description: "The maximum number of similar records to return. Defaults to 5."
+    statement: |
+      SELECT
+        id,
+        title,
+        abstract,
+        1 - (embedding('text-embedding-005', $1)::vector <=> abstract_embeddings) AS similarity
+      FROM customer_records_data
+      ORDER BY embedding('text-embedding-005', $1)::vector <=> abstract_embeddings
+      LIMIT $2;
+
+  # Retrieves a single policy or knowledge base article by its exact record ID.
+  get_record_by_id:
+    kind: postgres-sql
+    source: customer_records_data
+    description: >-
+      Retrieves the full details of a specific insurance policy or article
+      when the exact record ID is known. Use this for precise lookups.
+    parameters:
+      - name: record_id
+        type: string
+        description: "The unique identifier of the policy or article to retrieve (e.g., 'POL-10326103')."
+    statement: |
+      SELECT
+        id,
+        type,
+        number,
+        country,
+        date,
+        title,
+        abstract,
+        kind,
+        num_claims,
+        filename
+      FROM customer_records_data
+      WHERE id = $1;
+
+toolsets:
+  # Groups both tools for loading by the Google ADK agent.
+  customer_data_tools:
+    - find_similar_customer_records
+    - get_record_by_id

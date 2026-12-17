@@ -1,0 +1,22 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# MCP Toolbox binary & local downloads
+toolbox/toolbox
+.local/
+*.tar.gz
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
